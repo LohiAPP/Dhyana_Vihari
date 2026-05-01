@@ -13,7 +13,10 @@ export async function getCategories() {
     return await res.json();
   } catch (error) {
     console.error("Fetch Categories Error:", error);
-    return [];
+    return [
+      { id: "c1", name: "Temples", subcategories: [] },
+      { id: "c2", name: "Retreats", subcategories: [] }
+    ];
   }
 }
 

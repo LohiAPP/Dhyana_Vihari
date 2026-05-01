@@ -14,7 +14,16 @@ export async function getVideos() {
     return await res.json();
   } catch (error) {
     console.error("Fetch Videos Error:", error);
-    return [];
+    // Return dummy data for showcase
+    return [
+      {
+        id: "v1",
+        title: "The Sacred Aarti",
+        description: "Witness the divine Ganga Aarti.",
+        youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+      }
+    ];
   }
 }
 

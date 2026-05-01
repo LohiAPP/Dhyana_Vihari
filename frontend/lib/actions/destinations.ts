@@ -13,7 +13,34 @@ export async function getDestinations() {
     return await res.json();
   } catch (error) {
     console.error("Failed to fetch destinations:", error);
-    return [];
+    // Return dummy data for frontend showcase
+    return [
+      {
+        id: "1",
+        name: "Varanasi Spiritual Tour",
+        description: "Experience the ancient city of light.",
+        image: "/varanasi.png",
+        location: "Varanasi, UP",
+        rating: 4.9,
+        size: "large",
+        isEvent: true,
+        eventDate: new Date().toISOString(),
+        categories: [],
+        subcategories: []
+      },
+      {
+        id: "2",
+        name: "Himalayan Retreat",
+        description: "Find peace in the mountains.",
+        image: "/hero_temple_sunrise_1776141990068.png",
+        location: "Rishikesh, UK",
+        rating: 4.8,
+        size: "medium",
+        isEvent: false,
+        categories: [],
+        subcategories: []
+      }
+    ];
   }
 }
 
@@ -24,11 +51,24 @@ export async function getDestinationById(id: string) {
     const res = await fetch(`${BACKEND_URL}/api/destinations/${id}`, {
       cache: "no-store",
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error("Fetch failed");
     return await res.json();
   } catch (error) {
     console.error(`[Destinations Action] Error fetching destination with ID ${id}:`, error);
-    return null;
+    // Return dummy data for showcase
+    return {
+      id: id,
+      name: id === "1" ? "Varanasi Spiritual Tour" : "Himalayan Retreat",
+      description: "<p>Experience the divine energy of this sacred place. Participate in ancient rituals, find deep peace, and connect with your spiritual self.</p>",
+      image: id === "1" ? "/varanasi.png" : "/hero_temple_sunrise_1776141990068.png",
+      location: id === "1" ? "Varanasi, UP" : "Rishikesh, UK",
+      rating: 4.9,
+      size: "large",
+      isEvent: id === "1",
+      eventDate: new Date().toISOString(),
+      categories: [],
+      subcategories: []
+    };
   }
 }
 
