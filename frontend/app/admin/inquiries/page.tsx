@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getInquiries } from "@/lib/actions/inquiries";
 import { 
   Calendar, 

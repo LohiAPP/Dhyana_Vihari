@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getStats } from "@/lib/actions/inquiries";
 import { 
   Users, 

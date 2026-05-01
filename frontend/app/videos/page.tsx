@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getVideos } from "@/lib/actions/videos";
 import VideoGallery from "../../components/sections/video-gallery";
 import Navbar from "@/components/layout/navbar";

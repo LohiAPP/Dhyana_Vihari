@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getVideos } from "@/lib/actions/videos";
 import VideosClient from "@/components/admin/videos-client";
 

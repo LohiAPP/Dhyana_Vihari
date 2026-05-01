@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Hero from "@/components/sections/hero";
 import CinematicAbout from "@/components/sections/cinematic-about";
 import Offerings from "@/components/sections/offerings";

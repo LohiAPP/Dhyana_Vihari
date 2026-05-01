@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import PageHeader from "@/components/layout/page-header";
 import { getDestinations } from "@/lib/actions/destinations";
 import { MapPin, Star, ArrowRight } from "lucide-react";

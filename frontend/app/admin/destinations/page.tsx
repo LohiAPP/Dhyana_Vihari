@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getDestinations } from "@/lib/actions/destinations";
 import { ExternalLink } from "lucide-react";
 import DestinationsClient from "./destinations-client";

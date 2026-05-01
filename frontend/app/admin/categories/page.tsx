@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getCategories } from "@/lib/actions/categories";
 import CategoriesClient from "@/components/admin/categories-client";
 
