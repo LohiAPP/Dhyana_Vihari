@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #003C96;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-light text-brand-deep font-body selection:bg-brand-saffron selection:text-white;
+    overflow-x: hidden;
+  }
+}
+
+/* Lenis Smooth Scroll Recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Typography Utilities */
+.text-outline-gold {
+  -webkit-text-stroke: 1px #E0B84F;
+  color: transparent;
+}
+
+.hero-gradient-overlay {
+  background: linear-gradient(to bottom,
+      rgba(5, 15, 35, 0.65) 0%,
+      rgba(5, 15, 35, 0.45) 50%,
+      rgba(5, 15, 35, 0.75) 100%);
+}
+
+.premium-text-shadow {
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.glass-morphism {
+  @apply backdrop-blur-md bg-white/10 border border-white/20;
+}
+
+.gold-glow {
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Fixed Premium Border */
+.premium-border {
+  @apply border border-brand-saffron transition-colors duration-500;
+  border-color: rgb(229 138 44 / 0.2);
+}
+
+.premium-border:hover {
+  border-color: rgb(229 138 44 / 0.5);
+}
+
+.vignette-overlay {
+  background: radial-gradient(circle,
+      transparent 20%,
+      rgba(0, 60, 150, 0.4) 100%);
+}
+
+.inner-soft-shadow {
+  box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E58A2C;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9721D;
+}

@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Destination {
+  id            String         @id @default(cuid())
+  name          String
+  description   String
+  image         String
+  location      String
+  rating        Float          @default(4.5)
+  size          String         @default("small")
+  isEvent       Boolean        @default(false)
+  eventDate     DateTime?
+  createdAt     DateTime       @default(now())
+  categories    Category[]     @relation("DestinationToCategory")
+  subcategories Subcategory[]  @relation("DestinationToSubcategory")
+}
+
+model Category {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  destinations  Destination[]  @relation("DestinationToCategory")
+  subcategories Subcategory[]
+}
+
+model Subcategory {
+  id            String         @id @default(cuid())
+  name          String
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId    String
+  destinations  Destination[]  @relation("DestinationToSubcategory")
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  email       String
+  destination String?
+  message     String
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  youtubeUrl  String
+  thumbnail   String
+  createdAt   DateTime @default(now())
+}
